@@ -1,0 +1,63 @@
+// Emre & Şirin ortak sayfası: kimlik linkleri ve varsayılan ayarlar.
+import crypto from "node:crypto";
+
+export const ROLES = ["him", "her"];
+export const other = r => (r === "him" ? "her" : "him");
+
+const secret = () => process.env.COUPLE_SECRET || process.env.ADMIN_PASSWORD || "";
+
+// Her kişinin kendine ait gizli link kodu: /s/<kod>
+export function codeFor(role) {
+  const s = secret();
+  if (!s) return null;
+  return role[0] + crypto.createHmac("sha256", s).update("biz-link:" + role).digest("base64url").slice(0, 15);
+}
+
+export function roleFromCode(code) {
+  if (typeof code !== "string" || code.length < 8) return null;
+  for (const r of ROLES) {
+    const real = codeFor(r);
+    if (real && real.length === code.length && crypto.timingSafeEqual(Buffer.from(real), Buffer.from(code))) return r;
+  }
+  return null;
+}
+
+export const STATUSES = {
+  musait: ["💬", "Müsait"],
+  uyuyor: ["😴", "Uyuyor"],
+  dusta: ["🚿", "Duşta"],
+  oyun: ["🎮", "Oyun oynuyor"],
+  yazilim: ["💻", "Yazılım yazıyor"],
+  okulda: ["🏫", "Okulda"],
+  ders: ["📚", "Ders çalışıyor"],
+  yemek: ["🍽️", "Yemek yiyor"],
+  disarida: ["🚶", "Dışarıda"],
+  mesgul: ["⛔", "Meşgul"]
+};
+
+export const DEFAULT_CFG = {
+  herName: "Şirin",
+  hisName: "Emre",
+  greet: "Selam Şirin 👋",
+  sub: "Emre'nin sana bir mesajı var",
+  nextBtn: "Geç",
+  question: "Benimle çıkar mısın?",
+  yes: "Evet",
+  no: "Hayır",
+  teases: ["Emin misin? 🥺", "Bir daha düşün", "Yanlış butona basıyorsun", "Bu buton çalışmıyor 😄", "Hayır yok", "Pes et artık 💕"],
+  yayTitle: "Yaşasın! 💖",
+  yayText: "Beni dünyanın en mutlu insanı yaptın.",
+  okBtn: "Tamam",
+  songUrl: "",
+  songName: ""
+};
+
+export const TEXT_KEYS = ["herName", "hisName", "greet", "sub", "nextBtn", "question", "yes", "no", "yayTitle", "yayText", "okBtn", "songUrl", "songName"];
+
+export function cleanCfg(input = {}) {
+  const c = { ...DEFAULT_CFG };
+  for (const k of TEXT_KEYS) if (typeof input[k] === "string") c[k] = input[k].slice(0, k === "yayText" ? 600 : 300);
+  if (Array.isArray(input.teases)) c.teases = input.teases.filter(t => typeof t === "string" && t.trim()).map(t => t.slice(0, 80)).slice(0, 20);
+  if (c.songUrl && !/^https:\/\//.test(c.songUrl)) c.songUrl = "";
+  return c;
+}

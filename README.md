@@ -69,3 +69,18 @@ Her bölümde `kicker` ve `title` ile başlıklar değiştirilebilir.
 JSON dosyasıyla yapılan sitelerde şifre ekranı sürpriz amaçlı bir kilittir: JSON ve
 fotoğraflar adresi bilen herkes tarafından açılabilir. Bu yüzden adreslere tahmin edilemez
 bir ek koy (`elif-7k3m9q`, `elif` değil). Site arama motorlarına kapalıdır (`noindex`).
+
+---
+
+## Şirin'in sayfası (kişisel)
+Admin panelinde **💞 Şirin'in sayfası**. İki kişiye özel link üretir (`/s/<kod>`):
+- **Şirin'in linki:** "Selam Şirin 👋" → "Emre'nin sana bir mesajı var" → **Geç** → "Benimle çıkar mısın?".
+  "Hayır" her basışta ekranda başka yere kaçar, "Evet" büyür. "Evet" deyince yüklediğin mp3 çalar,
+  "Tamam" ile ortak sayfa açılır.
+- **Ortak sayfa (ikiniz):** kalp atma, "ne kadar seviyorum" ölçeri, mesajlaşma (görüldü bilgisiyle),
+  durum seçme (uyuyor, duşta, oyun oynuyor, yazılım yazıyor…), şarj (Android'de otomatik, iPhone'da elle),
+  çevrimiçi/son görülme, isteğe bağlı konum paylaşımı ve haritada aradaki mesafe.
+
+Gerekenler: Upstash Redis (Vercel → Storage → Upstash for Redis → projeye bağla) ve
+`COUPLE_SECRET` ortam değişkeni (link kodları bundan üretilir; değiştirirsen linkler değişir).
+Konum sadece sayfa açıkken ve kişi anahtarı açtıysa paylaşılır; kapatınca silinir.

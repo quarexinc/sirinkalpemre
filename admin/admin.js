@@ -154,6 +154,7 @@
     await loadSites();
     const want = new URLSearchParams(location.search).get("site");
     if (want && sites.some(s => s.slug === want)) openSite(want);
+    else if (new URLSearchParams(location.search).has("sirin")) window.SKBiz?.open();
   }
 
   /* ---------- Site listesi ---------- */
@@ -200,7 +201,7 @@
 
   $("#back").addEventListener("click", () => {
     if (!confirmLeave()) return;
-    dirty = false; cur = null; $("#app").classList.remove("editing"); $("#editor").hidden = true; $("#welcome").hidden = false;
+    dirty = false; cur = null; $("#app").classList.remove("editing"); $("#editor").hidden = true; $("#bizView").hidden = true; $("#welcome").hidden = false;
     history.replaceState(null, "", "/admin"); drawList();
   });
 
@@ -260,8 +261,9 @@
   /* ---------- Düzenleyici ---------- */
   function showEditor() {
     dirty = false; setSaveState("");
+    $("#bizView").hidden = true; $("#bizOpen").removeAttribute("aria-current");
     $("#app").classList.add("editing");
-    $("#welcome").hidden = true; $("#editor").hidden = false;
+    $("#welcome").hidden = true; $("#editor").hidden = false; $("#bizView").hidden = true;
     buildForm(); updateHead(); drawMessages(); selectTab(cur.isNew ? "edit" : (hasNew() ? "msgs" : "edit"));
     drawList(); scrollTo(0, 0);
   }
@@ -587,6 +589,15 @@
       cur.events = { total: 0, items: [] }; drawMessages(); markSeen(); toast("Mesajlar temizlendi.");
     } catch (e) { toast(e.message, true); }
   });
+
+  /* ---------- Şirin sayfası modülü için ortak yardımcılar ---------- */
+  window.SK = {
+    api, toast, el, $, field: (l, i, h) => field(l, i, h),
+    confirmLeave, isDirty: () => dirty, setDirty: v => { dirty = v; },
+    closeSite() { cur = null; $("#editor").hidden = true; $("#welcome").hidden = true; drawList(); },
+    showWelcome() { $("#welcome").hidden = false; },
+    token: () => token
+  };
 
   /* ---------- Başlat ---------- */
   if (token) start(); else showLogin();

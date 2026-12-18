@@ -2,7 +2,7 @@
 import { put, head, list, del } from "@vercel/blob";
 import crypto from "node:crypto";
 
-export const RESERVED = new Set(["admin", "api", "assets", "sites", "qr", "index", "robots", "favicon"]);
+export const RESERVED = new Set(["admin", "api", "assets", "sites", "qr", "s", "couple", "index", "robots", "favicon"]);
 export const SLUG_RE = /^[a-z0-9](?:[a-z0-9-]{0,58}[a-z0-9])?$/;
 
 export const validSlug = s => typeof s === "string" && SLUG_RE.test(s) && !RESERVED.has(s);

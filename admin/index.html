@@ -33,6 +33,7 @@
 
     <div class="layout">
       <aside class="sidebar" id="sidebar">
+        <button id="bizOpen" class="biz-link">💞 <span><b>Şirin'in sayfası</b><small>Çıkma teklifi ve ortak sayfa</small></span></button>
         <button id="newSite" class="btn primary block">+ Yeni site</button>
         <input id="search" class="search" type="search" placeholder="İsim veya adres ara" aria-label="Site ara">
         <ul id="siteList" class="site-list" aria-label="Siteler"></ul>
@@ -44,6 +45,8 @@
           <h2>Bir site seç ya da yeni site oluştur</h2>
           <p class="muted">Soldaki listeden bir siteye tıklayınca ayarlarını düzenleyebilir ve gelen mesajları görebilirsin.</p>
         </div>
+
+        <div id="bizView" class="biz-view" hidden></div>
 
         <div id="editor" hidden>
           <div class="ed-head">
@@ -99,5 +102,6 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="/admin/admin.js" defer></script>
+  <script src="/admin/biz-admin.js" defer></script>
 </body>
 </html>
