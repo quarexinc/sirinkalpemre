@@ -8,6 +8,7 @@
   const FIELDS = [
     ["Kişiler", [["herName", "Onun adı", "Şirin"], ["hisName", "Senin adın", "Emre"]]],
     ["Açılış", [["greet", "Büyük selam yazısı", "Selam Şirin 👋"], ["sub", "Altındaki yazı", "Emre'nin sana bir mesajı var"], ["nextBtn", "Buton", "Geç"]]],
+    ["Aradaki mesajlar", [["noteBtn", "Mesaj sayfalarındaki buton", "Devam"], ["readyText", "Son sayfa yazısı", "Mesajı görmeye hazır mısın?"], ["readyBtn", "Son sayfa butonu", "Hazırım"]]],
     ["Teklif", [["question", "Soru", "Benimle çıkar mısın?"], ["yes", "Evet butonu", "Evet"], ["no", "Hayır butonu", "Hayır"]]],
     ["“Evet”ten sonra", [["yayTitle", "Başlık", "Yaşasın! 💖"], ["yayText", "Yazı", "Beni dünyanın en mutlu insanı yaptın.", "textarea"], ["okBtn", "Ana sayfaya geçiş butonu", "Tamam"]]]
   ];
@@ -91,6 +92,13 @@
         inp.value = cfg[k] ?? ""; inp.addEventListener("input", () => { cfg[k] = inp.value; mark(); });
         body.append(window.SK.field(l, inp));
       }
+      if (title === "Aradaki mesajlar") {
+        const ta = el("textarea", { placeholder: "Her satır ayrı bir sayfa olur" });
+        ta.value = (cfg.notes || []).join("\n");
+        ta.style.minHeight = "130px";
+        ta.addEventListener("input", () => { cfg.notes = ta.value.split("\n").map(s => s.trim()).filter(Boolean); mark(); });
+        body.prepend(window.SK.field("Mesajlar", ta, "Her satır ayrı bir sayfada, kelime kelime belirerek gösterilir. Selamdan sonra bu sayfalar, ardından “hazır mısın?” sayfası, sonra teklif gelir."));
+      }
       if (title === "Teklif") {
         const ta = el("textarea", { placeholder: "Her satıra bir yazı" });
         ta.value = (cfg.teases || []).join("\n");
@@ -98,7 +106,7 @@
         ta.addEventListener("input", () => { cfg.teases = ta.value.split("\n").map(s => s.trim()).filter(Boolean); mark(); });
         body.append(window.SK.field("“Hayır”a basınca sırayla çıkan yazılar", ta, "Her satır bir yazı. “Hayır” butonu her basışta kaçar, “Evet” büyür."));
       }
-      parts.push(el("details", { class: "card", open: title === "Açılış" || title === "Teklif" }, el("summary", {}, el("span", { class: "ttl", text: title })), body));
+      parts.push(el("details", { class: "card", open: title === "Açılış" || title === "Aradaki mesajlar" || title === "Teklif" }, el("summary", {}, el("span", { class: "ttl", text: title })), body));
     }
 
     // Şarkı

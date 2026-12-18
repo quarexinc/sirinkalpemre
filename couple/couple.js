@@ -42,6 +42,8 @@
     plus: `<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8"/><path d="M8 12h8"/>`,
     x: `<path d="M18 6 6 18"/><path d="m6 6 12 12"/>`,
     ring: `<circle cx="12" cy="15" r="6"/><path d="m9 6 3 3 3-3-1.5-3h-3z"/>`,
+    quote: { fill: true, d: `<path d="M4.58 17.32C3.55 16.23 3 15 3 13.01c0-3.5 2.46-6.64 6.03-8.19l.9 1.38c-3.34 1.8-3.99 4.15-4.25 5.62.54-.28 1.24-.38 1.93-.31 1.8.17 3.22 1.65 3.22 3.49a3.5 3.5 0 0 1-3.5 3.5 3.87 3.87 0 0 1-2.75-1.18zm10 0C13.55 16.23 13 15 13 13.01c0-3.5 2.46-6.64 6.03-8.19l.9 1.38c-3.34 1.8-3.99 4.15-4.25 5.62.54-.28 1.24-.38 1.93-.31 1.8.17 3.22 1.65 3.22 3.49a3.5 3.5 0 0 1-3.5 3.5 3.87 3.87 0 0 1-2.75-1.18z"/>` },
+    mail: `<rect width="20" height="16" x="2" y="4" rx="2.5"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>`,
     wifi: `<path d="M12 20h.01"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/><path d="M5 12.86a10 10 0 0 1 5.17-2.69"/><path d="M19 12.86a10 10 0 0 0-2-1.52"/><path d="M2 8.82a15 15 0 0 1 4.18-2.64"/><path d="M22 8.82a15 15 0 0 0-11.29-3.76"/><path d="m2 2 20 20"/>`
   };
   function icon(name, extra = "") {
@@ -252,8 +254,46 @@
     $("#nextBtn").addEventListener("click", async e => {
       ensureSong();
       FX.burst(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2, 12);
-      await swap(s, $("#ask")); ask();
+      await notes(s);
     }, { once: true });
+  }
+
+  /* ================= 1b) Aradaki güzel mesajlar, sonra "Hazır mısın?" ================= */
+  function drawSteps(box, at, total) {
+    box.replaceChildren(...Array.from({ length: total }, (_, i) => el("i", { class: i < at ? "done" : i === at ? "on" : null })));
+  }
+  function revealWords(node, text, start = 200, gap = 110) {
+    node.replaceChildren(); node.setAttribute("aria-label", text);
+    const words = text.split(/\s+/).filter(Boolean);
+    words.forEach((w, i) => { const sp = el("span", { class: "w", "aria-hidden": "true", text: w }); sp.style.animationDelay = start + i * gap + "ms"; node.append(sp, " "); });
+    return start + words.length * gap + 700;
+  }
+  async function notes(prev) {
+    const list = D.cfg.notes || [], total = list.length + 1;
+    const sec = $("#note"), btn = $("#noteBtn");
+    $("#noteLabel").textContent = D.cfg.noteBtn;
+    let from = prev;
+    for (let i = 0; i < list.length; i++) {
+      if (from && !from.hidden) { from.classList.add("leaving"); await sleep(430); from.hidden = true; from.classList.remove("leaving"); }
+      drawSteps($("#steps"), i, total);
+      btn.classList.remove("show"); btn.disabled = true;
+      const mark = $(".note-mark", sec); mark.style.animation = "none"; mark.offsetWidth; mark.style.animation = "";
+      const dur = revealWords($("#noteText"), list[i], 450, 120);
+      sec.hidden = false; sec.classList.add("entering"); setTimeout(() => sec.classList.remove("entering"), 850);
+      await sleep(dur);
+      btn.disabled = false; btn.classList.add("show");
+      await new Promise(res => btn.addEventListener("click", e => { FX.burst(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2, 8); res(); }, { once: true }));
+      from = sec;
+    }
+    // Mesajı görmeye hazır mısın?
+    const rd = $("#ready");
+    drawSteps($("#steps2"), total - 1, total);
+    $("#readyLabel").textContent = D.cfg.readyBtn;
+    const dur = revealWords($("#readyText"), D.cfg.readyText, 500, 160);
+    $("#readyBtn").style.setProperty("--rd", (reduced ? 0 : dur) + "ms");
+    await swap(from, rd);
+    await new Promise(res => $("#readyBtn").addEventListener("click", e => { FX.burst(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2, 18); navigator.vibrate?.(30); res(); }, { once: true }));
+    await swap(rd, $("#ask")); ask();
   }
 
   /* ================= 2) Teklif ================= */

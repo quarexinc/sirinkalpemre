@@ -41,6 +41,13 @@ export const DEFAULT_CFG = {
   greet: "Selam Şirin",
   sub: "Emre'nin sana bir mesajı var",
   nextBtn: "Geç",
+  notes: [
+    "Seninle konuştuğum her an, günümün en güzel kısmı oluyor.",
+    "Bunu sana uzun zamandır söylemek istiyordum, sadece doğru anı bekliyordum."
+  ],
+  noteBtn: "Devam",
+  readyText: "Mesajı görmeye hazır mısın?",
+  readyBtn: "Hazırım",
   question: "Benimle çıkar mısın?",
   yes: "Evet",
   no: "Hayır",
@@ -52,7 +59,7 @@ export const DEFAULT_CFG = {
   songName: ""
 };
 
-export const TEXT_KEYS = ["herName", "hisName", "greet", "sub", "nextBtn", "question", "yes", "no", "yayTitle", "yayText", "okBtn", "songUrl", "songName"];
+export const TEXT_KEYS = ["herName", "hisName", "greet", "sub", "nextBtn", "noteBtn", "readyText", "readyBtn", "question", "yes", "no", "yayTitle", "yayText", "okBtn", "songUrl", "songName"];
 
 // İlk sürümdeki emojili varsayılan yazıları yeni sade hallerine çevirir
 const OLD = { "Selam Şirin 👋": "Selam Şirin", "Yaşasın! 💖": "Yaşasın!", "Emin misin? 🥺": "Emin misin?",
@@ -64,6 +71,7 @@ export function cleanCfg(input = {}) {
   const c = { ...DEFAULT_CFG };
   for (const k of TEXT_KEYS) if (typeof input[k] === "string") c[k] = input[k].slice(0, k === "yayText" ? 600 : 300);
   if (Array.isArray(input.teases)) c.teases = input.teases.filter(t => typeof t === "string" && t.trim()).map(t => t.slice(0, 80)).slice(0, 20);
+  if (Array.isArray(input.notes)) c.notes = input.notes.filter(t => typeof t === "string" && t.trim()).map(t => t.trim().slice(0, 400)).slice(0, 10);
   if (c.songUrl && !/^https:\/\//.test(c.songUrl)) c.songUrl = "";
   return c;
 }
