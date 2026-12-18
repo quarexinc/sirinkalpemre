@@ -1,6 +1,6 @@
 // Uygulama kabuğunu önbelleğe alır: internet yavaşken bile sayfa hızlı açılır.
 // Her zaman önce ağdan dener (güncel kalır), ağ yoksa son kopyayı gösterir. /api istekleri önbelleğe alınmaz.
-const CACHE = "biz-v3";
+const CACHE = "biz-v4";
 const SHELL = ["/couple/index.html", "/couple/couple.css", "/couple/couple.js", "/couple/icon-192.png"];
 
 self.addEventListener("install", e => {

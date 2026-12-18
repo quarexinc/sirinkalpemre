@@ -714,7 +714,7 @@
     if (!map) {
       box.replaceChildren();
       map = L.map(box, { zoomControl: false, attributionControl: true });
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", { maxZoom: 19, subdomains: "abcd", attribution: "© OpenStreetMap, © CARTO" }).addTo(map);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
       markers = {}; drawMap.fitted = 0;
     }
     for (const r of ["him", "her"]) {
