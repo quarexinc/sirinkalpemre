@@ -38,14 +38,14 @@ export const STATUSES = {
 export const DEFAULT_CFG = {
   herName: "Şirin",
   hisName: "Emre",
-  greet: "Selam Şirin 👋",
+  greet: "Selam Şirin",
   sub: "Emre'nin sana bir mesajı var",
   nextBtn: "Geç",
   question: "Benimle çıkar mısın?",
   yes: "Evet",
   no: "Hayır",
-  teases: ["Emin misin? 🥺", "Bir daha düşün", "Yanlış butona basıyorsun", "Bu buton çalışmıyor 😄", "Hayır yok", "Pes et artık 💕"],
-  yayTitle: "Yaşasın! 💖",
+  teases: ["Emin misin?", "Bir daha düşün", "Yanlış butona basıyorsun", "Bu buton çalışmıyor", "Hayır diye bir seçenek yok", "Pes et artık"],
+  yayTitle: "Yaşasın!",
   yayText: "Beni dünyanın en mutlu insanı yaptın.",
   okBtn: "Tamam",
   songUrl: "",
@@ -54,7 +54,13 @@ export const DEFAULT_CFG = {
 
 export const TEXT_KEYS = ["herName", "hisName", "greet", "sub", "nextBtn", "question", "yes", "no", "yayTitle", "yayText", "okBtn", "songUrl", "songName"];
 
+// İlk sürümdeki emojili varsayılan yazıları yeni sade hallerine çevirir
+const OLD = { "Selam Şirin 👋": "Selam Şirin", "Yaşasın! 💖": "Yaşasın!", "Emin misin? 🥺": "Emin misin?",
+  "Bu buton çalışmıyor 😄": "Bu buton çalışmıyor", "Hayır yok": "Hayır diye bir seçenek yok", "Pes et artık 💕": "Pes et artık" };
+const modern = v => (typeof v === "string" && OLD[v]) || v;
+
 export function cleanCfg(input = {}) {
+  input = { ...input, greet: modern(input.greet), yayTitle: modern(input.yayTitle), teases: Array.isArray(input.teases) ? input.teases.map(modern) : input.teases };
   const c = { ...DEFAULT_CFG };
   for (const k of TEXT_KEYS) if (typeof input[k] === "string") c[k] = input[k].slice(0, k === "yayText" ? 600 : 300);
   if (Array.isArray(input.teases)) c.teases = input.teases.filter(t => typeof t === "string" && t.trim()).map(t => t.slice(0, 80)).slice(0, 20);

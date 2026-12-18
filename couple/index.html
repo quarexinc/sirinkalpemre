@@ -4,139 +4,174 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#3a0d22">
+<meta name="theme-color" content="#1a0610">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Sana bir mesaj var 💌</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💗</text></svg>">
+<meta name="apple-mobile-web-app-title" content="Biz">
+<title>Sana bir mesaj var</title>
+<link rel="icon" type="image/png" href="/couple/icon-192.png">
+<link rel="apple-touch-icon" href="/couple/apple-touch-icon.png">
+<link rel="manifest" id="manifestLink" href="/api/manifest">
+<script>
+  // Ana ekrana eklenince bu kişinin linkiyle açılsın
+  (function () { var k = location.pathname.split("/")[2]; if (k) document.getElementById("manifestLink").href = "/api/manifest?k=" + encodeURIComponent(k); })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=Figtree:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="/couple/couple.css">
 </head>
 <body>
-  <div id="sky" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <canvas id="fx" aria-hidden="true"></canvas>
 
   <!-- Yükleniyor / hata -->
-  <section id="loading" class="screen center"><p class="muted">Yükleniyor…</p></section>
+  <section id="loading" class="screen center">
+    <div class="loader" aria-label="Yükleniyor"><span></span></div>
+  </section>
   <section id="error" class="screen center" hidden>
-    <h1 class="title-md">Bu sayfa açılamadı</h1>
+    <div class="err-ico" data-icon="heart"></div>
+    <h1 class="display-sm">Bu sayfa açılamadı</h1>
     <p id="errorText" class="muted"></p>
   </section>
 
   <!-- 1) Selam -->
   <section id="intro" class="screen center" hidden>
-    <h1 id="greet" class="hand big" aria-live="polite"></h1>
-    <p id="sub" class="lead fade"></p>
-    <button id="nextBtn" class="btn pulse fade" hidden>Geç</button>
+    <div class="orb" aria-hidden="true"></div>
+    <div class="spark-row" aria-hidden="true"><span data-icon="sparkles"></span></div>
+    <h1 id="greet" class="display"></h1>
+    <p id="sub" class="lead"><span id="subText"></span><i class="caret" aria-hidden="true"></i></p>
+    <button id="nextBtn" class="btn primary shimmer" hidden><span id="nextLabel">Geç</span><span class="btn-ico" data-icon="arrow"></span></button>
   </section>
 
   <!-- 2) Teklif -->
   <section id="ask" class="screen center" hidden>
-    <div class="ask-heart" aria-hidden="true">💗</div>
-    <h1 id="question" class="question"></h1>
-    <div class="answers" id="answers">
-      <button id="yesBtn" class="btn yes">Evet</button>
-      <button id="noBtn" class="btn no">Hayır</button>
+    <div class="beat" aria-hidden="true">
+      <i class="ring"></i><i class="ring r2"></i><i class="ring r3"></i>
+      <svg viewBox="0 0 24 24" class="beat-heart"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9aa9"/><stop offset="1" stop-color="#ff3d77"/></linearGradient></defs><path fill="url(#hg)" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
     </div>
-    <p id="tease" class="muted small tease" aria-live="polite"></p>
+    <h1 id="question" class="display question"></h1>
+    <div class="answers">
+      <button id="yesBtn" class="btn primary yes"><span class="btn-ico" data-icon="heart-fill"></span><span id="yesLabel">Evet</span></button>
+      <button id="noBtn" class="btn ghost no">Hayır</button>
+    </div>
+    <p id="tease" class="tease" aria-live="polite"></p>
   </section>
 
   <!-- 3) Evet sonrası -->
   <section id="yay" class="screen center" hidden>
-    <div class="yay-ring" aria-hidden="true">💞</div>
-    <h1 id="yayTitle" class="hand big"></h1>
+    <svg class="draw-heart" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+    <h1 id="yayTitle" class="display"></h1>
     <p id="yayText" class="lead"></p>
-    <button id="okBtn" class="btn">Tamam</button>
+    <button id="okBtn" class="btn primary"><span id="okLabel">Tamam</span><span class="btn-ico" data-icon="arrow"></span></button>
   </section>
 
   <!-- 4) Ortak ana sayfa -->
   <div id="home" class="home" hidden>
     <header class="topbar">
-      <h1 id="homeTitle" class="hand"></h1>
-      <button id="musicBtn" class="icon-btn" hidden aria-pressed="false" aria-label="Şarkıyı çal veya durdur">♪</button>
+      <div class="brand"><span class="brand-ico" data-icon="heart-fill"></span><h1 id="homeTitle"></h1></div>
+      <button id="musicBtn" class="round-btn music" hidden aria-pressed="false" aria-label="Şarkıyı çal veya durdur">
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="m-ico" data-icon="music"></span>
+      </button>
     </header>
 
     <main class="pages">
       <!-- Biz -->
-      <section id="p-biz" class="page" role="tabpanel">
-        <div id="answerBanner" class="banner" hidden></div>
-        <div class="people">
+      <section id="p-biz" class="page" role="tabpanel" aria-label="Biz">
+        <div id="answerBanner" class="banner" data-reveal hidden></div>
+
+        <div class="people" data-reveal>
           <article class="person" id="card-me"></article>
-          <div class="between" id="between"></div>
+          <div class="link-line" id="between"><i class="line"></i><span class="dot-heart" data-icon="heart-fill"></span><b id="distMini"></b></div>
           <article class="person" id="card-other"></article>
         </div>
 
-        <div class="card heart-card">
+        <div class="card heart-card" data-reveal>
           <button id="heartBtn" class="heart-btn" aria-label="Kalp at">
-            <svg viewBox="0 0 100 92" aria-hidden="true"><path d="M50 88 C20 66 2 48 2 28 2 13 14 2 28 2c9 0 17 5 22 12C55 7 63 2 72 2c14 0 26 11 26 26 0 20-18 38-48 60z"/></svg>
-            <span>Kalp at</span>
+            <i class="halo"></i>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="hb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9aa9"/><stop offset="1" stop-color="#ff3d77"/></linearGradient></defs><path fill="url(#hb)" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
           </button>
-          <p id="heartStats" class="muted small"></p>
+          <p class="heart-cta">Kalp at</p>
+          <div class="stats">
+            <div><b id="hMine">0</b><span>senden</span></div>
+            <i></i>
+            <div><b id="hTheirs">0</b><span id="hTheirsLabel">ondan</span></div>
+          </div>
         </div>
 
-        <div class="card">
-          <h2 class="card-title">Seni ne kadar seviyorum?</h2>
-          <div class="love-row">
-            <input id="loveRange" type="range" min="0" max="100" step="1" value="100" aria-label="Ne kadar sevdiğin">
+        <div class="card love-card" data-reveal>
+          <div class="love-head">
+            <h2 class="card-title">Seni ne kadar seviyorum?</h2>
             <output id="loveOut" for="loveRange">%100</output>
           </div>
-          <p id="loveOther" class="love-other"></p>
+          <input id="loveRange" class="range" type="range" min="0" max="100" step="1" value="100" aria-label="Ne kadar sevdiğin">
+          <div class="love-other" id="loveOther"></div>
         </div>
+
+        <div class="card install" id="installCard" data-reveal hidden></div>
       </section>
 
       <!-- Mesajlar -->
-      <section id="p-chat" class="page chat-page" role="tabpanel" hidden>
+      <section id="p-chat" class="page chat-page" role="tabpanel" aria-label="Mesajlar" hidden>
         <ol id="chat" class="chat" aria-live="polite"></ol>
         <form id="chatForm" class="composer">
-          <button type="button" id="chatHeart" class="icon-btn" aria-label="Kalp gönder">💗</button>
-          <textarea id="chatInput" rows="1" maxlength="1000" placeholder="Mesaj yaz…" aria-label="Mesaj"></textarea>
-          <button class="send" aria-label="Gönder">➤</button>
+          <button type="button" id="chatHeart" class="round-btn" aria-label="Kalp gönder"><span data-icon="heart"></span></button>
+          <textarea id="chatInput" rows="1" maxlength="1000" placeholder="Mesaj yaz" aria-label="Mesaj"></textarea>
+          <button class="send" aria-label="Gönder"><span data-icon="send"></span></button>
         </form>
       </section>
 
       <!-- Konum -->
-      <section id="p-map" class="page" role="tabpanel" hidden>
+      <section id="p-map" class="page" role="tabpanel" aria-label="Konum" hidden>
         <div class="card">
           <label class="switch-row">
-            <span><b>Konumumu paylaş</b><small id="locHelp" class="muted">Sadece bu sayfa açıkken paylaşılır. İstediğin an kapatabilirsin.</small></span>
+            <span class="sw-ico" data-icon="nav"></span>
+            <span class="sw-text"><b>Konumumu paylaş</b><small class="muted">Sadece bu sayfa açıkken paylaşılır. İstediğin an kapatabilirsin.</small></span>
             <input id="locToggle" type="checkbox" class="toggle">
           </label>
           <p id="locStatus" class="muted small" role="status"></p>
         </div>
-        <div id="map" class="map" aria-label="Harita"></div>
+        <div class="map-wrap"><div id="map" class="map" aria-label="Harita"></div></div>
         <p id="distance" class="distance"></p>
       </section>
 
-      <!-- Ben -->
-      <section id="p-me" class="page" role="tabpanel" hidden>
+      <!-- Durumum -->
+      <section id="p-me" class="page" role="tabpanel" aria-label="Durumum" hidden>
         <div class="card">
           <h2 class="card-title">Şu an ne yapıyorsun?</h2>
           <div id="statusGrid" class="status-grid" role="radiogroup" aria-label="Durumun"></div>
           <form id="customStatus" class="custom-status">
-            <input id="customText" maxlength="40" placeholder="Başka bir şey yaz (ör. 🎬 Film izliyor)">
+            <span data-icon="pencil" class="cs-ico"></span>
+            <input id="customText" maxlength="40" placeholder="Başka bir şey yaz">
             <button class="btn small">Ayarla</button>
           </form>
         </div>
         <div class="card">
-          <h2 class="card-title">Şarjım</h2>
-          <p id="batteryAutoNote" class="muted small" hidden>Telefonun şarjı otomatik güncelleniyor.</p>
-          <div class="love-row">
-            <input id="batRange" type="range" min="0" max="100" step="1" value="50" aria-label="Şarj yüzdesi">
+          <div class="love-head">
+            <h2 class="card-title">Şarjım</h2>
             <output id="batOut" for="batRange">%50</output>
           </div>
-          <label class="check"><input id="batCharging" type="checkbox"> Şarjda</label>
-          <button id="batSave" class="btn small">Şarjı güncelle</button>
+          <p id="batteryAutoNote" class="muted small auto-note" hidden><span data-icon="zap"></span>Telefonun şarjı otomatik güncelleniyor</p>
+          <div id="batManual">
+            <input id="batRange" class="range" type="range" min="0" max="100" step="1" value="50" aria-label="Şarj yüzdesi">
+            <div class="bat-actions">
+              <label class="check"><input id="batCharging" type="checkbox" class="toggle sm"> Şarjda</label>
+              <button id="batSave" class="btn small">Güncelle</button>
+            </div>
+          </div>
         </div>
       </section>
     </main>
 
     <nav class="tabbar" role="tablist">
-      <button role="tab" data-p="biz" aria-selected="true"><span>💞</span>Biz</button>
-      <button role="tab" data-p="chat" aria-selected="false"><span>💬</span>Mesajlar<i id="unread" class="badge" hidden></i></button>
-      <button role="tab" data-p="map" aria-selected="false"><span>📍</span>Konum</button>
-      <button role="tab" data-p="me" aria-selected="false"><span>🙂</span>Durumum</button>
+      <i class="tab-pill" aria-hidden="true"></i>
+      <button role="tab" data-p="biz" aria-selected="true"><span data-icon="heart"></span>Biz</button>
+      <button role="tab" data-p="chat" aria-selected="false"><span data-icon="chat"></span>Mesajlar<i id="unread" class="badge" hidden></i></button>
+      <button role="tab" data-p="map" aria-selected="false"><span data-icon="pin"></span>Konum</button>
+      <button role="tab" data-p="me" aria-selected="false"><span data-icon="user"></span>Durumum</button>
     </nav>
   </div>
 
