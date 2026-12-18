@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Şirin Kalp yönetim</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <!-- Giriş -->
+  <main id="login" class="login" hidden>
+    <form id="loginForm" class="login-card">
+      <h1>Şirin Kalp</h1>
+      <p class="muted">Yönetim paneline giriş</p>
+      <label for="pw">Şifre</label>
+      <input id="pw" type="password" autocomplete="current-password" required>
+      <button class="btn primary" type="submit">Giriş yap</button>
+      <p id="loginErr" class="err" role="alert"></p>
+    </form>
+  </main>
+
+  <!-- Panel -->
+  <div id="app" class="app" hidden>
+    <header class="top">
+      <a href="/admin" class="brand">Şirin Kalp</a>
+      <button id="logout" class="btn ghost small">Çıkış</button>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <button id="newSite" class="btn primary block">+ Yeni site</button>
+        <input id="search" class="search" type="search" placeholder="İsim veya adres ara" aria-label="Site ara">
+        <ul id="siteList" class="site-list" aria-label="Siteler"></ul>
+        <p id="listEmpty" class="muted small pad" hidden>Henüz site yok. "Yeni site" ile ilkini oluştur.</p>
+      </aside>
+
+      <section class="main" id="main">
+        <div id="welcome" class="welcome">
+          <h2>Bir site seç ya da yeni site oluştur</h2>
+          <p class="muted">Soldaki listeden bir siteye tıklayınca ayarlarını düzenleyebilir ve gelen mesajları görebilirsin.</p>
+        </div>
+
+        <div id="editor" hidden>
+          <div class="ed-head">
+            <button id="back" class="btn ghost small only-mobile">← Siteler</button>
+            <div>
+              <h2 id="edTitle">Yeni site</h2>
+              <p id="edLink" class="muted small"></p>
+            </div>
+            <div class="ed-actions">
+              <button id="copyLink" class="btn ghost small">Linki kopyala</button>
+              <a id="openSite" class="btn ghost small" target="_blank" rel="noopener">Siteyi aç</a>
+              <button id="showQr" class="btn ghost small">QR kod</button>
+            </div>
+          </div>
+
+          <nav class="tabs" role="tablist">
+            <button role="tab" id="tabEdit" aria-selected="true">Düzenle</button>
+            <button role="tab" id="tabMsgs" aria-selected="false">Mesajlar <span id="msgCount" class="pill" hidden></span></button>
+          </nav>
+
+          <form id="form" class="form" novalidate></form>
+
+          <div id="msgs" class="msgs" hidden>
+            <div class="msgs-bar">
+              <button id="refreshMsgs" class="btn ghost small">Yenile</button>
+              <button id="clearMsgs" class="btn ghost small danger">Mesajları temizle</button>
+            </div>
+            <ul id="msgList" class="msg-list"></ul>
+            <p id="msgEmpty" class="muted pad" hidden>Henüz hareket yok. Sevgilin siteyi açtığında, şifreyi girdiğinde, "Evet" dediğinde ya da sana mesaj yazdığında burada görünür.</p>
+          </div>
+
+          <div class="savebar" id="savebar">
+            <span id="saveState" class="muted small" role="status"></span>
+            <button id="deleteSite" type="button" class="btn ghost danger small">Siteyi sil</button>
+            <button id="save" type="button" class="btn primary">Kaydet</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <dialog id="qrDialog" class="dialog">
+    <h3>QR kod</h3>
+    <div id="qrBox" class="qr-box"></div>
+    <p id="qrUrl" class="muted small break"></p>
+    <div class="row">
+      <button id="qrDownload" class="btn primary">PNG indir</button>
+      <button id="qrClose" class="btn ghost">Kapat</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="/admin/admin.js" defer></script>
+</body>
+</html>

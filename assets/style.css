@@ -215,3 +215,9 @@ body[data-theme="gece"] .env-flap{ filter:hue-rotate(195deg) saturate(.7) } body
 @media (min-width:700px){ .polaroid{ flex-basis:360px; } }
 .env-card span{ opacity:0; transition:opacity .3s .6s; }
 .envelope.open .env-card span{ opacity:1; }
+
+/* Cevap kutusu */
+.reply-box{ width:100%; min-height:140px; padding:14px 16px; margin:0 0 14px; border-radius:14px; border:1px solid var(--line);
+  background:var(--paper); color:var(--paper-ink); font:inherit; font-family:var(--serif); font-size:17px; line-height:1.6; resize:vertical; }
+.part-reply .btn{ align-self:center; width:auto; }
+.part-reply .btn:disabled{ opacity:.6; }

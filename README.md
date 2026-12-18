@@ -1,5 +1,25 @@
 # Şirin Kalp – sevgiliye özel sürpriz site
 
+## Admin paneli (önerilen yol)
+`alanadi.com/admin` adresinden giriş yap. Şifre Vercel'de `ADMIN_PASSWORD` ortam değişkenidir
+(Project → Settings → Environment Variables). Şifreyi değiştirince yeniden deploy et.
+
+Panelden:
+- Yeni site oluştur: sevgilinin adını yazınca tahmin edilemez bir adres oluşur (`elif-7k3m9`).
+- Tüm bölümleri düzenle, istemediğini anahtarla kapat; fotoğrafları sürükleyip bırak.
+- Kaydet → site 1 dakika içinde güncellenir. Linki kopyala, QR kodu indir.
+- **Mesajlar** sekmesi: sevgilinin siteyi açması, şifre denemeleri, "Evet" demesi, test puanı,
+  kullandığı kuponlar ve **cevap kutusundan yazdığı mesajlar**.
+
+Ayarlar, fotoğraflar ve mesajlar Vercel Blob'da tutulur (`BLOB_READ_WRITE_TOKEN`).
+Şifre sunucuda kontrol edilir: doğru şifre girilmeden sitenin içeriği tarayıcıya gönderilmez.
+Fotoğraf adresleri tahmin edilemez rastgele adreslerdir.
+
+---
+
+## Eski yöntem: JSON dosyası
+Panel kullanmadan da site eklenebilir; panelde olmayan adresler için `sites/<adres>.json` okunur.
+
 Tek bir Vercel projesinden sınırsız müşteri sitesi yayınlanır. Her müşteri bir JSON dosyasıdır.
 
 ```
@@ -38,13 +58,14 @@ Sıralamayı değiştirmek için: `"order": ["counter","gallery","letter","final
 | `countdown.date` | Geri sayım |
 | `question` | Evet / Hayır (Hayır kaçar) |
 | `letter` | Daktilo efektli mektup (`\n` = yeni satır) |
+| `reply` | Cevap kutusu (panelde mesaj olarak görünür) |
 | `final` | Kalp yağmurlu final |
 | `music` | Müzik kutusu melodisi (`false` = kapalı) |
 | `theme` | `romantik`, `gece`, `lila`, `siyah-altin` |
 
 Her bölümde `kicker` ve `title` ile başlıklar değiştirilebilir.
 
-## Gizlilik notu
-Şifre ekranı sürpriz amaçlı bir kilittir, gerçek bir güvenlik katmanı değildir: JSON ve
+## Gizlilik notu (sadece JSON dosyası yöntemi)
+JSON dosyasıyla yapılan sitelerde şifre ekranı sürpriz amaçlı bir kilittir: JSON ve
 fotoğraflar adresi bilen herkes tarafından açılabilir. Bu yüzden adreslere tahmin edilemez
 bir ek koy (`elif-7k3m9q`, `elif` değil). Site arama motorlarına kapalıdır (`noindex`).
