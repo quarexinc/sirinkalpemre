@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#3a0d22">
+<title>Sana bir sürprizim var ♥</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Figtree:wght@400;500;700&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body data-theme="romantik">
+  <div id="sky" aria-hidden="true"></div>
+
+  <button id="musicBtn" class="music-btn" hidden aria-pressed="false" aria-label="Müziği aç veya kapat">♪</button>
+
+  <!-- Kilit -->
+  <section id="lock" class="screen" hidden>
+    <p class="hint-top">Sadece sana özel</p>
+    <h1 class="lock-title">Bu sürprizin şifresi var</h1>
+    <p id="pinHint" class="muted"></p>
+    <div class="pin-dots" id="pinDots" aria-live="polite"></div>
+    <div class="keypad" id="keypad"></div>
+  </section>
+
+  <!-- Zarf -->
+  <section id="envelope" class="screen" hidden>
+    <p class="hint-top" id="envTop">Sana bir mektup var</p>
+    <h1 class="env-name" id="envName"></h1>
+    <p class="muted" id="envSub">Senin için küçük bir şey hazırladım</p>
+    <button class="envelope" id="envBtn" aria-label="Zarfı aç">
+      <span class="env-back"></span>
+      <span class="env-card"><span id="envNote">Seni seviyorum</span></span>
+      <span class="env-front"></span>
+      <span class="env-flap"></span>
+      <span class="env-seal">♥</span>
+    </button>
+    <p class="muted small">Zarfa dokun</p>
+  </section>
+
+  <!-- Ana içerik -->
+  <main id="story" hidden></main>
+
+  <!-- Hata -->
+  <section id="error" class="screen" hidden>
+    <h1 class="lock-title">Bu sayfa bulunamadı</h1>
+    <p class="muted">Bağlantıyı kontrol edip tekrar dene. QR kodu okuttuysan, adresin tamamının açıldığından emin ol.</p>
+  </section>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

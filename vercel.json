@@ -1,0 +1,15 @@
+{
+  "rewrites": [
+    { "source": "/:slug([a-z0-9-]+)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/sites/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "no-cache" }, { "key": "X-Robots-Tag", "value": "noindex" }]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    }
+  ]
+}

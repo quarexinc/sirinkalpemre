@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>QR kod oluştur</title>
+<style>
+  body{ font-family:system-ui,-apple-system,"Segoe UI",sans-serif; max-width:460px; margin:40px auto; padding:0 20px; color:#2a1520; background:#fff7f9; }
+  h1{ font-size:22px; } label{ display:block; font-weight:600; margin:16px 0 6px; }
+  input{ width:100%; padding:12px; border:1px solid #d9b8c4; border-radius:10px; font:inherit; box-sizing:border-box; }
+  button{ margin-top:14px; padding:12px 20px; border:0; border-radius:999px; background:#d6336c; color:#fff; font-weight:700; font:inherit; cursor:pointer; }
+  #qr{ margin-top:24px; display:inline-block; padding:16px; background:#fff; border-radius:16px; box-shadow:0 6px 24px rgba(0,0,0,.08); }
+  #qr:empty{ display:none; } .note{ color:#7a5563; font-size:14px; }
+</style>
+</head>
+<body>
+  <h1>Müşteri sitesi için QR kod</h1>
+  <p class="note">Müşterinin bağlantısını yapıştır, QR kodu oluştur ve PNG olarak indir.</p>
+  <label for="url">Site bağlantısı</label>
+  <input id="url" type="url" placeholder="https://sirinkalpemre.vercel.app/elif-7k3m9q">
+  <button id="make">QR kodu oluştur</button>
+  <div><div id="qr"></div></div>
+  <button id="dl" hidden>PNG olarak indir</button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  const url = document.getElementById("url"), box = document.getElementById("qr"), dl = document.getElementById("dl");
+  url.value = location.origin + "/";
+  document.getElementById("make").onclick = () => {
+    box.innerHTML = "";
+    new QRCode(box, { text: url.value.trim(), width: 320, height: 320, colorDark: "#3a0d22", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.H });
+    dl.hidden = false;
+  };
+  dl.onclick = () => {
+    const c = box.querySelector("canvas"); if (!c) return;
+    const a = document.createElement("a");
+    a.download = "qr-" + (url.value.split("/").filter(Boolean).pop() || "site") + ".png";
+    a.href = c.toDataURL("image/png"); a.click();
+  };
+</script>
+</body>
+</html>

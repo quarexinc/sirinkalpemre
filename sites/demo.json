@@ -1,0 +1,64 @@
+{
+  "theme": "romantik",
+  "pageTitle": "Elif'e bir sürprizim var ♥",
+  "to": "Elif",
+  "from": "Emre",
+
+  "pin": "1706",
+  "pinHint": "İpucu: tanıştığımız gün (GGAA)",
+
+  "envelope": {
+    "top": "Sana bir mektup var",
+    "sub": "Senin için küçük bir şey hazırladım",
+    "note": "Seni seviyorum ♥"
+  },
+
+  "counter": { "since": "2023-06-17T20:00:00+03:00" },
+
+  "gallery": [
+    { "src": "/sites/demo/1.svg", "note": "İlk tatilimiz" },
+    { "src": "/sites/demo/2.svg", "note": "O gece yürüdüğümüz sokaklar" },
+    { "src": "/sites/demo/3.svg", "note": "Pazar kahvelerimiz" },
+    { "src": "/sites/demo/4.svg", "note": "Bir gün oraya gideceğiz" }
+  ],
+
+  "timeline": [
+    { "date": "17 Haziran 2023", "title": "İlk tanıştığımız gün", "text": "Kadıköy'de bir masada başladı her şey." },
+    { "date": "2 Temmuz 2023", "title": "İlk buluşmamız", "text": "Saatlerce konuştuk, zaman nasıl geçti anlamadık." },
+    { "date": "14 Şubat 2024", "title": "İlk Sevgililer Günümüz", "text": "Çiçekleri unutmuştum, sen yine de gülümsedin." },
+    { "date": "Bugün", "title": "Ve hâlâ ilk günkü gibi", "text": "Her gün seni biraz daha çok seviyorum." }
+  ],
+
+  "reasons": ["Gülüşün", "Beni benden iyi tanıman", "Kahkahan", "Sabah sesin", "Bana hep inanman", "Sadece sen olman"],
+
+  "quiz": [
+    { "q": "İlk buluşmamızda ne içtik?", "options": ["Türk kahvesi", "Limonata", "Sıcak çikolata"], "answer": 1 },
+    { "q": "En sevdiğim yemek hangisi?", "options": ["Mantı", "Lahmacun", "Karnıyarık"], "answer": 0 },
+    { "q": "Sana ilk ne hediye ettim?", "options": ["Kolye", "Kitap", "Kupa"], "answer": 1 }
+  ],
+
+  "song": { "name": "Şarkının adı", "artist": "Sanatçı adı", "url": "https://open.spotify.com/" },
+
+  "meter": { "done": "Ölçek yetmedi. Seni bundan da çok seviyorum." },
+
+  "coupons": [
+    { "icon": "☕", "title": "1 kahvaltı", "text": "Ben hazırlıyorum" },
+    { "icon": "🎬", "title": "Film gecesi", "text": "Filmi sen seçiyorsun" },
+    { "icon": "💆", "title": "1 saat masaj", "text": "İtiraz kabul edilmez" },
+    { "icon": "👑", "title": "Bir gün boyunca her dediğin olur", "text": "Gerçekten her dediğin" }
+  ],
+
+  "dreams": ["Kapadokya'da balona binmek", "Birlikte yemek kursuna gitmek", "Kuzey ışıklarını görmek", "Bir kedi sahiplenmek"],
+
+  "scratch": "Hafta sonu bavulunu hazırla, kaçıyoruz! ✈️",
+
+  "countdown": { "title": "Yıl dönümümüze kalan", "date": "2027-06-17T00:00:00+03:00", "note": "Şimdiden planlarım var 😌" },
+
+  "question": { "text": "Sonsuza kadar benimle olur musun?", "yes": "Evet", "no": "Hayır", "after": "Biliyordum ♥" },
+
+  "letter": "Sevgili Elif,\n\nSeninle tanıştığım günden beri hayatım daha renkli. Bu sayfayı sana, birlikte biriktirdiğimiz her şey için hazırladım.\n\nİyi ki varsın, iyi ki benimlesin.",
+
+  "final": { "text": "Seni seviyorum", "sub": "Bu sayfa hep burada, istediğin zaman geri dön." },
+
+  "music": true
+}
